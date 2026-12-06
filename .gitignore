@@ -1,0 +1,11 @@
+node_modules
+dist
+*.log
+.DS_Store
+
+# İmza anahtarı ve şifreleri asla depoya girmez
+android/keystore/
+android/keystore.properties
+*.jks
+*.keystore
+android/local.properties
