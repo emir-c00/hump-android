@@ -69,7 +69,7 @@ export function App() {
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4">
           <div className="flex items-center gap-2.5">
             <Logo size={28} />
-            <span className="num text-[21px] font-semibold text-ink">Denge</span>
+            <span className="num text-[21px] font-semibold text-ink">Hump</span>
           </div>
           <div className="flex items-center gap-1.5">
             {live && view.nextCheckIn && (

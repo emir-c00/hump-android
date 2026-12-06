@@ -6,7 +6,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
  */
 const config: CapacitorConfig = {
   appId: 'app.denge.mobil',
-  appName: 'Denge',
+  appName: 'Hump',
   webDir: 'dist',
   backgroundColor: '#000000',
   loggingBehavior: 'none',

@@ -55,7 +55,7 @@ export function SettingsSheet({ open, onClose, state, view, today }: { open: boo
         }
       }
     } else text = '\uFEFF' + stateToCSV(getState(), view!.result, view!.targetFor);
-    const name = kind === 'json' ? `denge-yedek-${today}.json` : `denge-kayitlar-${today}.csv`;
+    const name = kind === 'json' ? `hump-yedek-${today}.json` : `hump-kayitlar-${today}.csv`;
     const outcome = await saveTextFile(name, text, kind === 'json' ? 'application/json' : 'text/csv');
     if (outcome === 'saved') showToast(kind === 'json' ? 'JSON yedeği kaydedildi' : 'CSV kaydedildi');
     else if (outcome === 'failed') showToast('Dosya kaydedilemedi; kopyalama seçeneğini kullan', 'error');
@@ -197,7 +197,7 @@ export function SettingsSheet({ open, onClose, state, view, today }: { open: boo
           <p className="text-[12.5px] text-ink-3">
             Veriler yalnızca bu cihazda saklanır. Bu uygulama tıbbi tavsiye vermez.
             <span className="num mt-1 block">
-              Denge {__APP_VERSION__}
+              Hump {__APP_VERSION__}
               {isNative() ? ', Android uygulaması' : ''}
             </span>
           </p>

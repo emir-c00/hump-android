@@ -1,4 +1,4 @@
-# Denge — Adaptif TDEE, trend kilo ve enerji dengesi
+# Hump — Adaptif TDEE, trend kilo ve enerji dengesi
 
 MacroFactor mantığıyla çalışan, yargısız (adherence-neutral), koyu temalı ve çevrimdışı çalışan bir PWA.
 Yemek veritabanı yok: gün sonunda toplam kaloriyi (istersen protein/karb/yağ) tek seferde girersin; uygulama

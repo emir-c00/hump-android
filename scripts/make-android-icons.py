@@ -6,19 +6,16 @@ from playwright.async_api import async_playwright
 RES = 'android/app/src/main/res'
 PANEL = '#1f1f23'
 GLYPH = '''
-<path d="M256 152 V372" stroke="{v}" stroke-width="26" stroke-linecap="round"/>
-<path d="M190 380 H322" stroke="{v}" stroke-width="26" stroke-linecap="round"/>
-<path d="M104 176 H408" stroke="{b}" stroke-width="26" stroke-linecap="round"/>
-<path d="M136 176 L88 270 M136 176 L184 270 M376 176 L328 270 M376 176 L424 270" stroke="{s}" stroke-width="9" stroke-linecap="round"/>
-<path d="M72 266 A64 64 0 0 0 200 266 Z" fill="{l}"/>
-<path d="M312 266 A64 64 0 0 0 440 266 Z" fill="{r}"/>'''
-COLOR = dict(v='#9c81f7', b='#f4f4f6', s='#a1a1aa', l='#c6b3ff', r='#7b56d8')
-WHITE = dict(v='#ffffff', b='#ffffff', s='#ffffff', l='#ffffff', r='#ffffff')
-# Simgenin kapladığı kutu (512 birim): x 72–440, y 139–393, merkez (256, 266), köşegen yarıçapı ≈ 223,6
+<path d="M72 372 C112 372 134 300 172 238 C208 180 240 156 286 156 C350 156 392 236 420 372 Z" fill="{r}"/>
+<path d="M72 372 C112 372 134 300 172 238 C208 180 240 156 286 156 C350 156 392 236 420 372" fill="none" stroke="{l}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 384 H440" stroke="{b}" stroke-width="24" stroke-linecap="round"/>'''
+COLOR = dict(b='#f4f4f6', l='#c6b3ff', r='#7b56d8')
+WHITE = dict(b='#ffffff', l='#ffffff', r='#ffffff')
+# Hörgüç simgesinin kutusu (512 birim): x 60–452, y 142–396, merkez (256, 269)
 
 def glyph(cx, cy, radius, colors):
     s = radius / 223.6
-    return f'<g transform="translate({cx} {cy}) scale({s}) translate(-256 -266)">{GLYPH.format(**colors)}</g>'
+    return f'<g transform="translate({cx} {cy}) scale({s}) translate(-256 -269)">{GLYPH.format(**colors)}</g>'
 
 def svg(w, h, body, bg=None):
     rect = f'<rect width="{w}" height="{h}" fill="{bg}"/>' if bg else ''
