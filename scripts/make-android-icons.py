@@ -5,17 +5,15 @@ from playwright.async_api import async_playwright
 
 RES = 'android/app/src/main/res'
 PANEL = '#1f1f23'
-GLYPH = '''
-<path d="M72 372 C112 372 134 300 172 238 C208 180 240 156 286 156 C350 156 392 236 420 372 Z" fill="{r}"/>
-<path d="M72 372 C112 372 134 300 172 238 C208 180 240 156 286 156 C350 156 392 236 420 372" fill="none" stroke="{l}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M72 384 H440" stroke="{b}" stroke-width="24" stroke-linecap="round"/>'''
-COLOR = dict(b='#f4f4f6', l='#c6b3ff', r='#7b56d8')
-WHITE = dict(b='#ffffff', l='#ffffff', r='#ffffff')
-# Hörgüç simgesinin kutusu (512 birim): x 60–452, y 142–396, merkez (256, 269)
+GLYPH = '''{defs}<path d="M70 392 H470" stroke="{ground}" stroke-opacity="{go}" stroke-width="16" stroke-linecap="round"/>
+<path d="M96 380 C80 330 100 286 146 272 C158 214 198 162 252 160 C304 158 330 214 342 252 C352 272 372 274 382 252 C392 228 388 196 396 172 C402 152 418 142 438 146 L464 155 C477 160 476 179 463 183 L434 190 C421 212 423 240 430 264 C438 300 452 342 454 380 Z M424 148 L420 128 L438 144 Z" fill="{fill}"/>{eye}'''
+COLOR = dict(defs='<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="0.55" stop-color="#ec4899"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>', fill='url(#hg)', ground='#f4f4f6', go='.35', eye='<circle cx="442" cy="160" r="7" fill="#1f1f23"/>')
+WHITE = dict(defs='', fill='#ffffff', ground='#ffffff', go='1', eye='')
+# Oturan deve: kutu x 70–477, y 128–400, merkez (278, 262), köşegen yarıçapı ≈ 230
 
 def glyph(cx, cy, radius, colors):
-    s = radius / 223.6
-    return f'<g transform="translate({cx} {cy}) scale({s}) translate(-256 -269)">{GLYPH.format(**colors)}</g>'
+    s = radius / 230
+    return f'<g transform="translate({cx} {cy}) scale({s}) translate(-278 -262)">{GLYPH.format(**colors)}</g>'
 
 def svg(w, h, body, bg=None):
     rect = f'<rect width="{w}" height="{h}" fill="{bg}"/>' if bg else ''
